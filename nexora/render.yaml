@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: nexora-ai
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: NEXORA_OMNIROUTE_BASE_URL
+        sync: false
+      - key: NEXORA_OMNIROUTE_API_KEY
+        sync: false
+      - key: NEXORA_FREELLMAPI_BASE_URL
+        sync: false
+      - key: NEXORA_FREELLMAPI_API_KEY
+        sync: false
+      - key: NEXORA_DEFAULT_MODEL
+        value: auto
